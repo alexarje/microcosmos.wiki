@@ -1,0 +1,53 @@
+Two terminals: one for the sound engine, one for the hub.
+
+## Start
+
+Terminal 1, sound engine:
+
+    sc/run.sh
+
+Terminal 2, hub with live sensors:
+
+    .venv/bin/python -m microcosmos_hub run
+
+Control page: http://localhost:8765/
+
+Start the engine first if you can. The hub reloads the current scene when SuperCollider's heartbeat comes back, so restarting the engine mid-session is safe, but starting it first saves a scene reload.
+
+## Without hardware
+
+Generate a synthetic session, then replay it into the hub:
+
+    .venv/bin/python -m microcosmos_hub synth recordings/synthetic --duration 120
+    .venv/bin/python -m microcosmos_hub run --replay recordings/synthetic --no-record
+
+## Calibration
+
+Calibrate from the control page, or start the hub with `--calibrate`. The phases, in order:
+
+1. 30 s rest: stand still.
+2. 10 s gentle, deliberate swaying.
+3. 5 s maximal clench per arm.
+4. 10 s of the two-arm trigger clench, performed three times.
+
+Rest sets the floor; every other phase sets the ceiling. The swaying phase is what gives the quantity-of-motion and camera features a real scale.
+
+The newest file in `calibration/` is loaded automatically.
+
+## Control page
+
+The page binds to 0.0.0.0, so it is reachable from anywhere on the LAN. Fine at home, worth knowing in a venue.
+
+The control page takes key presses while it has focus:
+
+| Action | Keys |
+|---|---|
+| Next scene | right arrow, page down, `n` |
+| Previous scene | left arrow, page up, `p` |
+| Pause | space |
+
+A USB pedal that sends page down and page up therefore works as a scene pedal. Click the page once so it has keyboard focus.
+
+## Hemisphere output
+
+Set `device` and `"output": "hemisphere"` in `config/sc.json`, using the device name that `spikes/sc_6ch.scd` prints, and fill `config/speaker-hemisphere.json` with the real driver order and angles. See [[Hardware Spikes]] for the six-output check.
