@@ -51,3 +51,11 @@ A USB pedal that sends page down and page up therefore works as a scene pedal. C
 ## Hemisphere output
 
 Set `device` and `"output": "hemisphere"` in `config/sc.json`, using the device name that `spikes/sc_6ch.scd` prints, and fill `config/speaker-hemisphere.json` with the real driver order and angles. See [[Hardware Spikes]] for the six-output check.
+
+## The audio server
+
+The sound engine is a JACK client. On a machine where PipeWire is the audio server, no JACK server has to be started: `sc/sc-env.sh` puts PipeWire's JACK library first, so `sc/run.sh` connects to PipeWire directly. Check which ports exist with `pw-jack jack_lsp`.
+
+If the engine prints "Cannot connect to server socket" and then starts `jackdmp`, it has loaded the JACK library of jackd2 and is trying to start its own server, which fights PipeWire for the sound card. Stop it, run `pkill -x jackd`, and start again with `sc/run.sh`; a program started outside that script needs `pw-jack` in front.
+
+The block size is PipeWire's quantum, 1024 samples by default, which is 21 ms at 48 kHz. For a performance, set it lower before starting the engine, for example `pw-metadata -n settings 0 clock.force-quantum 256`, and back to `0` afterwards.
