@@ -15,7 +15,7 @@ Python is always `.venv/bin/python` in the rest of this wiki.
 
 ## SiFi bridge
 
-The SiFi bridge binary lives in `tools/sifibridge`. Download it from https://github.com/SiFiLabs/sifi-bridge-pub/releases and place it there.
+The SiFi bridge binary lives in `tools/sifibridge`. Download it from https://github.com/SiFiLabs/sifi-bridge-pub/releases and place it there. Use version 2.0.3 or later: 2.0.2 corrected the EMG gains, so a calibration made with an older bridge does not hold. Check with `tools/sifibridge --version`.
 
 ## Next
 
