@@ -5,11 +5,12 @@ Run these with the hardware switched on. Each answers one question and should ta
 Path A, UDP JSON (deterministic, documented schema). One bridge per band, each on its own port:
 
     tools/sifibridge --udp-out 127.0.0.1:8841 --no-stdout-data -p
-    >>> list ble
-    >>> create left
-    >>> connect <MAC of left band>
-    >>> configure channels off on off on off
-    >>> start
+    > list ble
+    > connect <MAC of left band>
+    > configure sensors --ecg off --emg on --eda off --imu on --ppg off
+    > start
+
+These are the commands of sifibridge 2.0.0: `connect` creates the session, so there is no `create`, and the sensors are named in `configure sensors`. `help` and `help <command>` print the rest. The hub reads packets of type `emg_armband` (eight EMG channels) and `imu`, which a SiFiBand sends; a BioPoint sends single-channel EMG and will not drive the arm features.
 
 Then in another terminal:
 
