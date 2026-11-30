@@ -59,3 +59,12 @@ The sound engine is a JACK client. On a machine where PipeWire is the audio serv
 If the engine prints "Cannot connect to server socket" and then starts `jackdmp`, it has loaded the JACK library of jackd2 and is trying to start its own server, which fights PipeWire for the sound card. Stop it, run `pkill -x jackd`, and start again with `sc/run.sh`; a program started outside that script needs `pw-jack` in front.
 
 The block size is PipeWire's quantum, 1024 samples by default, which is 21 ms at 48 kHz. For a performance, set it lower before starting the engine, for example `pw-metadata -n settings 0 clock.force-quantum 256`, and back to `0` afterwards.
+
+## Connecting the armbands
+
+Put the two Bluetooth addresses in `config/bands.local`, which is not in the repository:
+
+    LEFT=<address of the left band>
+    RIGHT=<address of the right band>
+
+Then either run `bin/bands.sh` in a terminal (both bands; `bin/bands.sh left` or `right` for one; Ctrl-C stops them), or press the buttons under Armbands on the control page, which start and stop the same script for each side. The left band streams to UDP port 8841 and the right to 8842. A button turns from "bridge on" to highlighted when data arrive; allow about 10 seconds. Each bridge logs to `logs/band-<side>.log`. Only one bridge can hold a band, so stop any bridge started by hand before using the buttons.
