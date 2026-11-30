@@ -134,17 +134,25 @@ Head, `/head/...`:
 - `ppg/hr` normalised heart rate; `ppg/beat` event; `ppg/hrv`; `ppg/phase`
 
 Camera, `/cam/...`: `qom/{fast,mid,slow}` from frame difference; `motion/x`, `motion/y` (centroid
-of the difference image). Pose landmarks (`pose/head/{x,y}`, `pose/shoulders/{x,y,width}`,
+of the difference image); `presence` 0 or 1, whether a person is in view, from the share of pixels
+that differ from a reference frame of the empty view (taken at start and with the control page's
+Capture empty frame button), with hysteresis and a 2 s hold. Pose landmarks (`pose/head/{x,y}`, `pose/shoulders/{x,y,width}`,
 `pose/sway`) are planned for a later version once a MediaPipe pose model is bundled.
 
 Microphone, `/mic/...`: `level`, `onset` event, `breath` slow envelope, `breath/phase`.
 
 Body, `/body/...`: `qom/{fast,mid,slow}` fused; `still` flag; `still_time` seconds, also
 published normalised over 0 to 300 s; `state` one of still, swaying, adjusting, tense;
-`state/change` event.
+`state/change` event; `arms/height` 0 arms down to 1 arms up, the mean of the two armbands'
+`/arm/<side>/imu/elevation` (forearm angle from the accelerometer: 0 hanging, 0.5 horizontal,
+1 straight up) between two endpoints, smoothed over 0.5 s. The endpoints default to 0.1 and
+0.45 and are set with the control page's arms down and arms up buttons, which save them in the
+calibration file as `rest` and `max` of `/body/arms/height`.
 
 Hub, `/hub/...`: `alive/<sensor>` 0 or 1; `scene/name`, `scene/index`, `scene/progress`
-0 to 1, `scene/elapsed` seconds.
+0 to 1, `scene/elapsed` seconds; `scene/presence_gate` 1 while the scene's level should follow
+`/cam/presence` (set list option `presence_gate: true`, the control page's Presence gate switch
+on, key g, and camera frames arriving in the last 3 s).
 
 ### 5.3 Calibration
 
@@ -268,6 +276,7 @@ rendered), `population` (agents placed by genome), `automaton` (cell rows scroll
 | Ecosystem | 6 | arms, head if present | Evolving oscillator population fed by the slow features |
 | Ghost | 9, 1 | arms plus a log | Logged micromotion as a second body; coherence as a feature |
 | Slow Tide (Muse) | 8, 2 | head | Drone morphing with alpha power and fNIRS; pulse slightly slower than the heart |
+| Rising | 1, 3 | arms, cam optional | Played by arm height: the Slow Tide drone with the arms down, the Tension Spectrum partials entering as they rise, the Struck Pulse bodies entering one by one with the arms up; optionally gated by camera presence |
 
 ## 11. Testing
 
