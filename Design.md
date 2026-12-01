@@ -150,9 +150,11 @@ published normalised over 0 to 300 s; `state` one of still, swaying, adjusting, 
 calibration file as `rest` and `max` of `/body/arms/height`.
 
 Hub, `/hub/...`: `alive/<sensor>` 0 or 1; `scene/name`, `scene/index`, `scene/progress`
-0 to 1, `scene/elapsed` seconds; `scene/presence_gate` 1 while the scene's level should follow
-`/cam/presence` (set list option `presence_gate: true`, the control page's Presence gate switch
-on, key g, and camera frames arriving in the last 3 s).
+0 to 1, `scene/elapsed` seconds; `scene/presence_gate` is kept at 0. The presence gate works on the
+master level in the hub instead, for every scene whose set list entry has `presence_gate: true`: the
+level follows `/cam/presence`, 3 s to fade in when the performer enters the frame and 5 s to fade
+out, while the control page's Presence gate switch is on (key g) and camera frames arrive; with no
+frames for 3 s the gate opens. The master level sent to the engine is the volume times the gate.
 
 ### 5.3 Calibration
 
@@ -269,14 +271,14 @@ rendered), `population` (agents placed by genome), `automaton` (cell rows scroll
 | Scene | Paradigms | Sensors | Sound |
 |---|---|---|---|
 | Sandbox | 1 | any | Every feature to a plain sonification; for calibration and learning |
-| Tension Spectrum | 1, 2 | arms | Sixteen sine partials over two fundamentals tuned to beat, amplitudes from EMG envelopes, gated by stillness. Port of Stillness Under Tension |
+| Tension Spectrum | 1, 2 | arms | Sixteen sine partials over two fundamentals tuned to beat, amplitudes from EMG envelopes, gated by stillness; the fundamentals follow arm height, from 55 Hz with the arms down to an octave and a half higher with them up. Port of Stillness Under Tension |
 | Struck Body | 3, 4 | arms, mic | Modal bells and plates struck by muscle onsets, breath and voice; tension damps them |
 | Pendulum | 5, 2 | arms, cam | Sway drives coupled pendulums sonified as waveguide strings; rings on after motion stops |
 | Automaton | 7, 3 | arms, mic | EMG rows seed a cellular automaton clocked by breath, firing impulses through tuned resonators across the six drivers |
 | Ecosystem | 6 | arms, head if present | Evolving oscillator population fed by the slow features |
 | Ghost | 9, 1 | arms plus a log | Logged micromotion as a second body; coherence as a feature |
-| Slow Tide (Muse) | 8, 2 | head | Drone morphing with alpha power and fNIRS; pulse slightly slower than the heart |
-| Rising | 1, 3 | arms, cam optional | Played by arm height: the Slow Tide drone with the arms down, the Tension Spectrum partials entering as they rise, the Struck Pulse bodies entering one by one with the arms up; optionally gated by camera presence |
+| Slow Tide (Muse) | 8, 2 | head, arms | Drone morphing with alpha power; its pitch follows arm height (44 Hz with the arms down, 132 Hz up); pulse slightly slower than the heart |
+| Rising | 1, 3 | arms, cam optional | Played by arm height: the Slow Tide drone with the arms down, the Tension Spectrum partials entering as they rise, the Struck Pulse bodies entering one by one with the arms up, each strike ringing out as its own voice (up to eight per body); Slow Tide's heartbeat in the lower register, entering when the hands press (EMG); gated by camera presence on the master level |
 
 ## 11. Testing
 

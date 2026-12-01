@@ -48,6 +48,18 @@ The control page takes key presses while it has focus:
 
 A USB pedal that sends page down and page up therefore works as a scene pedal. Click the page once so it has keyboard focus.
 
+Also on the page:
+
+| Control | What it does |
+|---|---|
+| Scene list | Click a scene to go to it |
+| Volume, `[` and `]` | Master volume from 0 to 3; the hub resends it every 2 s |
+| Presence gate, `g` | Sound fades in when the performer enters the camera's frame and out when they leave, in every scene whose set list entry asks for it |
+| Flip arm height | Turns the arm height upside down, for a calibration made with the arms the other way |
+| Armbands | Start and stop the bridge for each band; see below |
+
+A calibration whose arm endpoints are almost equal falls back to 0.1 and 0.45, and a maximum of camera motion or muscle activity that caught no movement is dropped when the calibration is loaded, so that stillness is not stuck at 0.
+
 ## Hemisphere output
 
 Set `device` and `"output": "hemisphere"` in `config/sc.json`, using the device name that `spikes/sc_6ch.scd` prints, and fill `config/speaker-hemisphere.json` with the real driver order and angles. See [[Hardware Spikes]] for the six-output check.
