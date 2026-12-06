@@ -8,9 +8,9 @@ The main finding is that a standing adult's head moves at a median of about 4.9 
 
 ## Sverm and inverse sonic microinteraction
 
-The artistic side began with Sverm, a project funded by the Arts Council of Norway, in which dancers, musicians and researchers explored the micromotion of standstill together. Out of the rehearsals came a paradigm called inverse sonic microinteraction: instead of rewarding motion with sound, as most motion-controlled instruments do, the system rewards its absence. Sound appears as the body comes to rest, and moving is what takes the sound away. A conventional instrument invites you to move more; an inverse one teaches you to move less, and cultivates attention rather than expressive control.
+The artistic side began with Sverm, a project funded by the Arts Council of Norway, in which dancers, musicians and researchers explored the micromotion of standstill together. Out of the rehearsals came a paradigm called inverse sonic microinteraction: most motion-controlled instruments reward motion with sound, while this system rewards its absence. Sound appears as the body comes to rest, and moving is what takes the sound away. A conventional instrument invites the performer to move more, while an inverse one teaches the performer to move less and cultivates attention more than expressive control.
 
-Instruments built on this idea include Waving Sines, Stillness Under Tension (using EMG armbands, where standing still lets sound appear and arm orientation shapes pitch), MoCapGranulator and Pluck. A recurring lesson from these is that the input matters more than the sound engine: a simple synthesizer comes alive when driven by high-fidelity sensing of a still body.
+Instruments built on this idea include Waving Sines, Stillness Under Tension (using EMG armbands, where standing still lets sound appear and arm orientation shapes pitch), MoCapGranulator and Pluck. A recurring lesson from these is that the input matters more than the sound engine: a simple synthesiser comes alive when driven by high-fidelity sensing of a still body.
 
 ## Where microcosmos fits
 

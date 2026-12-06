@@ -1,4 +1,4 @@
-Two terminals: one for the sound engine, one for the hub.
+Microcosmos runs in two terminals, one for the sound engine and one for the hub.
 
 ## Start
 
@@ -12,7 +12,7 @@ Terminal 2, hub with live sensors:
 
 Control page: http://localhost:8765/
 
-Start the engine first if you can. The hub reloads the current scene when SuperCollider's heartbeat comes back, so restarting the engine mid-session is safe, but starting it first saves a scene reload.
+Start the engine first where possible. The hub reloads the current scene when SuperCollider's heartbeat comes back, so restarting the engine mid-session is safe, but starting it first saves a scene reload.
 
 ## Without hardware
 
@@ -36,7 +36,7 @@ The newest file in `calibration/` is loaded automatically.
 
 ## Control page
 
-The page binds to 0.0.0.0, so it is reachable from anywhere on the LAN. Fine at home, worth knowing in a venue.
+The page binds to 0.0.0.0, so it is reachable from anywhere on the LAN. That is fine at home but worth knowing in a venue.
 
 The control page takes key presses while it has focus:
 

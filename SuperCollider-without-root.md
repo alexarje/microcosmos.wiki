@@ -18,8 +18,8 @@ It also exports:
 
 ## The local build under `tools/sc/`
 
-`tools/sc/` (git-ignored) holds a local, non-root SuperCollider build. It is assembled by downloading `.deb` packages and unpacking them with `dpkg -x`, with no install and no root, rather than installing them system-wide:
+`tools/sc/` (git-ignored) holds a local, non-root SuperCollider build. It is assembled by downloading `.deb` packages and unpacking them with `dpkg -x`, with no install and no root:
 
 - Ubuntu packages `supercollider-common`, `supercollider-language`, `supercollider-server`, `libscsynth1t64`, `sc3-plugins-server`, `sc3-plugins-language`, `pipewire-jack` and `libstk-4.6.2`, fetched with `apt-get download`.
-- A handful of Qt/media libraries sclang links against that are not on Ubuntu's minimal image: `libqt5webenginewidgets5`, `libqt5webenginecore5`, `libicu72`, `libjpeg62-turbo`, `libvpx7`, `libre2-9`, fetched from Debian bookworm at deb.debian.org (Ubuntu's own repos don't carry these versions).
-- `tools/sc/plugins-scsynth/` is a directory of symlinks into the unpacked plugin tree, one per plugin except the `*_supernova.so` variants (scsynth, not supernova, is what's run here) and the `Stk*` UGens (their `libstk` dependency is unpacked but not always resolvable at the plugin's expected path). `SC_PLUGIN_PATH` points at this directory so scsynth only loads the plugins that work.
+- A handful of Qt/media libraries sclang links against that are not on Ubuntu's minimal image: `libqt5webenginewidgets5`, `libqt5webenginecore5`, `libicu72`, `libjpeg62-turbo`, `libvpx7`, `libre2-9`, fetched from Debian bookworm at deb.debian.org (Ubuntu's own repos do not carry these versions).
+- `tools/sc/plugins-scsynth/` is a directory of symlinks into the unpacked plugin tree, one per plugin except the `*_supernova.so` variants (scsynth, not supernova, is what runs here) and the `Stk*` UGens (their `libstk` dependency is unpacked but not always resolvable at the plugin's expected path). `SC_PLUGIN_PATH` points at this directory so scsynth only loads the plugins that work.

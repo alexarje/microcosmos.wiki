@@ -18,4 +18,4 @@ Also missing, from the feature list and layer list in the [[Design]] page:
 - `/hub/scene/name`, `/hub/scene/index` and `/hub/scene/elapsed`: only `/hub/scene/progress` reaches the feature bus. The rest is on the control page's WebSocket state.
 - `/body/still_time` is published in raw seconds, not also normalised over 0 to 300 s as the design asks.
 - The `MassSpring` layer of design section 7. `PendulumChain` covers the physical-system paradigm for now.
-- The IMU spike threshold is set on synthetic data; it needs a pass on real accelerometer units before it can be trusted.
+- The IMU spike threshold is set on synthetic data and needs a pass on real accelerometer units before it can be trusted.

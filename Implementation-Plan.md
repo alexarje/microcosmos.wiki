@@ -1,5 +1,3 @@
-# Microcosmos Core Implementation Plan
-
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A working hub (Python) and sound engine (SuperCollider) that turn two SiFiBand armbands, a Muse S Athena, a webcam and a microphone into a feature bus, and play a set list of scenes on stereo or a six-driver hemisphere.

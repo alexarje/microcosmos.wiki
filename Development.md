@@ -1,4 +1,4 @@
-How the repository is laid out, how to run the tests, and how to add a scene.
+The repository holds a Python hub and a SuperCollider engine, each with its own tests.
 
 ## Structure
 

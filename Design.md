@@ -1,12 +1,10 @@
-# Microcosmos: a performance environment for human micromotion
-
 Design spec, 2026-09-15. Status: approved in conversation, awaiting written review.
 
 ## 1. Purpose
 
 A real-time system for one performer standing still. Body-worn and room-based sensors feed a
 set of sound layers that make the micromotion of standstill audible, and later visible, in an
-artistic setting. The system must be intuitive to rehearse with and complex in what it can do:
+artistic setting. The system must be quick to learn in rehearsal and rich in what it can do:
 both direct control (a muscle twitch is heard at once) and indirect control (brain state or
 heart rate shift a sound world over minutes). It must sound good, be multilayered, and work
 with any subset of the sensors.
@@ -40,7 +38,7 @@ and the Sonic Cube's distinction between sonification and musification.
 
 The hub treats each device as a plugin with the same interface: `start()`, `stop()`,
 `alive` and a callback delivering timestamped samples. A device that is absent or dies leaves its
-features at rest; nothing else changes.
+features at rest, and nothing else changes.
 
 ## 4. Architecture
 
@@ -113,7 +111,7 @@ flag and a seconds-still counter. This is the inverse microinteraction primitive
 
 ### 5.2 Namespaces
 
-Addresses use `/` separators; the SuperCollider side maps them to bus names with `_`.
+Addresses use `/` separators, and the SuperCollider side maps them to bus names with `_`.
 
 Arms, `/arm/L/...` and `/arm/R/...`:
 - `emg/env/0..7` rectified, low-passed (about 10 Hz) envelopes, calibrated rest to max
@@ -181,7 +179,7 @@ Nine paradigms. Each scene combines two or three.
 3. **Excitation and resonance.** Body events (muscle onset, heartbeat, breath onset, microphone
    onset) excite physical models. Continuous features shape the resonator: tension sets damping
    and stiffness, arm tilt sets strike position, sway detunes. Silence between events.
-4. **States and transitions.** The body state from the bus selects a sound world; a transition
+4. **States and transitions.** The body state from the bus selects a sound world, and a transition
    is an audible event. Involuntary events (postural adjustment, swallow, seen as spikes) can be
    the only triggers in a scene.
 5. **The body as a physical system.** Sway is the force on a simulated structure (coupled
@@ -189,10 +187,10 @@ Nine paradigms. Each scene combines two or three.
    is what sounds. Indirect control with physical logic.
 6. **Ecosystem.** A population of sonic agents with small genomes (frequency ratio, rhythm
    period, envelope, radiation direction). Fitness is the agent's fit to the slow features.
-   Stillness makes a stable environment and the population converges; motion perturbs it and
+   Stillness makes a stable environment and the population converges, while motion perturbs it and
    diversity returns.
 7. **Emergence from simple rules.** A one-dimensional cellular automaton whose eight cells are
-   one arm's EMG channels, clocked by breath or heart; each live cell fires an impulse into a
+   one arm's EMG channels, clocked by breath or heart, and each live cell fires an impulse into a
    resonator on one driver. Flocking where agents are partials and the two arms are attractors.
 8. **Biofeedback loop.** Sound that feeds back on physiology: a pulse slightly slower than the
    heart, a drone whose calmness follows alpha power. Requires the Muse.
@@ -298,7 +296,7 @@ rendered), `population` (agents placed by genome), `automaton` (cell rows scroll
 
 Three spikes in the first three days:
 
-1. Two SiFiBands into the hub over LSL on Linux; measure packet rate and latency.
+1. Two SiFiBands into the hub over LSL on Linux, measuring packet rate and latency.
 2. OpenMuse on Linux over the Intel AX211 adapter. Fallbacks in Section 3.
 3. SuperCollider driving the six-output interface through PipeWire. Needs the interface model
    and driver geometry from the user.

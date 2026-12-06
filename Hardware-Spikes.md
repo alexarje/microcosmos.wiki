@@ -22,7 +22,7 @@ Path B, LSL: start the bridge with `--lsl` instead and run
 
     .venv/bin/python spikes/lsl_probe.py 20 --match SiFi
 
-Note the stream names printed; put the distinguishing text into `config/config.yaml` as `arm_L: {type: sifi_lsl, match: <text>}`.
+Note the printed stream names and put the distinguishing text into `config/config.yaml` as `arm_L: {type: sifi_lsl, match: <text>}`.
 
 ## 2. Muse S Athena on Linux
 
