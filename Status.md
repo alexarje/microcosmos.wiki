@@ -2,7 +2,7 @@ What is built, and what is not yet done. Last updated 2026-09-16.
 
 ## Done
 
-The hub and the SuperCollider engine are complete, with eight scenes, a control page, calibration, session logging and replay, and tests on both sides (see [[Development]]). The core implementation followed the [[Implementation Plan]].
+The hub and the SuperCollider engine are complete, with eight scenes, a control page, calibration, session logging and replay, and tests on both sides (see [[Development]]). The core implementation followed the [Implementation Plan](https://github.com/alexarje/microcosmos/blob/main/plans/implementation-plan.md).
 
 ## Not yet done
 

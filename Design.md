@@ -1,4 +1,4 @@
-Design spec, 2026-09-15. Status: approved in conversation, awaiting written review.
+Design spec, 15 September 2026.
 
 ## 1. Purpose
 

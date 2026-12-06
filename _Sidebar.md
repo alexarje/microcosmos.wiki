@@ -9,5 +9,5 @@
 - [[Design]]
 - [[Development]]
 - [[SuperCollider without root]]
-- [[Implementation Plan]]
+- [Implementation Plan](https://github.com/alexarje/microcosmos/blob/main/plans/implementation-plan.md)
 - [[Status]]

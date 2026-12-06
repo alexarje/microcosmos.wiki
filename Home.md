@@ -13,5 +13,5 @@ Microcosmos is a performance environment for human micromotion: one performer st
 - [[Design]]: the design specification, including the feature bus and the scene commands.
 - [[Development]]: repository structure, tests, the feature bus in brief, and adding a scene.
 - [[SuperCollider without root]]: the local, unpacked SuperCollider build.
-- [[Implementation Plan]]: the task-by-task plan the core was built from.
+- [Implementation Plan](https://github.com/alexarje/microcosmos/blob/main/plans/implementation-plan.md): the task-by-task plan the core was built from.
 - [[Status]]: what is done and what is not.
